@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Heart Letter Center</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial;
+      position: relative;
+    }
+
+    /* Center Letter */
+    #centerLetter {
+      position: absolute;
+      font-size: 70px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      z-index: 10;
+      text-shadow: 0px 0px 15px blue;
+    }
+
+    .smallHeart {
+      position: absolute;
+      font-size: 40px;
+      transition: all 3s ease-in-out;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Change this letter -->
+  <div id="centerLetter">kully</div>
+
+  <script>
+    let letter = document.getElementById("centerLetter");
+
+    function heartShape(t) {
+      let x = 16 * Math.pow(Math.sin(t), 3);
+      let y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+      return {x, y};
+    }
+
+    letter.addEventListener("click", function () {
+
+      let centerX = window.innerWidth / 2;
+      let centerY = window.innerHeight / 2;
+
+      for (let i = 0; i < 80; i++) {
+
+        let heart = document.createElement("div");
+        heart.className = "smallHeart";
+        heart.innerHTML = "💙";
+
+        // Start from center letter
+        heart.style.left = centerX + "px";
+        heart.style.top = centerY + "px";
+
+        document.body.appendChild(heart);
+
+        let t = (Math.PI * 2 * i) / 80;
+        let point = heartShape(t);
+
+        let scale = 12;
+
+        setTimeout(() => {
+          heart.style.left = (centerX + point.x * scale) + "px";
+          heart.style.top = (centerY - point.y * scale) + "px";
+        }, 100);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+
+    });
+  </script>
+
+</body>
+</html>
